@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ "main", "testbuild" ]
+    branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
 
@@ -28,7 +28,7 @@ jobs:
         run: ./mvnw verify
 
       - name: Publish to GitHub Packages
-        if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/testbuild') && github.event_name == 'push'
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: ./mvnw deploy -DskipTests --settings .github/settings.xml
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
