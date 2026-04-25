@@ -252,4 +252,23 @@ If a consuming project also runs on GitHub Actions and needs to resolve this dep
     EOF
 ```
 
-Both repositories must belong to the same GitHub organization for the automatic `GITHUB_TOKEN` to have `read:packages` access.
+Both repositories must belong to the same GitHub organization (`autoflow-app`) for the automatic `GITHUB_TOKEN` to have `read:packages` access — no manual secret configuration is needed in that case.
+
+If the consuming repository belongs to a **different organization or a personal account**, the automatic `GITHUB_TOKEN` will not have access. In that case, create a Personal Access Token with `repo` and `read:packages` scopes, add it as a secret in the consuming repository (e.g. `AUTOFLOW_PACKAGES_TOKEN`), and reference it in the workflow:
+
+```yaml
+- name: Configure GitHub Packages auth
+  run: |
+    mkdir -p ~/.m2
+    cat > ~/.m2/settings.xml << EOF
+    <settings>
+      <servers>
+        <server>
+          <id>autoflow-github</id>
+          <username>${{ github.actor }}</username>
+          <password>${{ secrets.AUTOFLOW_PACKAGES_TOKEN }}</password>
+        </server>
+      </servers>
+    </settings>
+    EOF
+```
