@@ -49,6 +49,7 @@ public class TopicConsumer {
         container.setQueueNames(binding.queueName());
         container.setAcknowledgeMode(AcknowledgeMode.AUTO);
         container.setDefaultRequeueRejected(false);
+        container.setConcurrentConsumers(properties.getConcurrentConsumers());
         container.setAdviceChain(retryInterceptor);
         container.setMessageListener(message -> {
             T payload;
