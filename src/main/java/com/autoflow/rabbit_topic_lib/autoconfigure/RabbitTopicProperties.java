@@ -13,6 +13,7 @@ public class RabbitTopicProperties {
     private long retryInitialIntervalMs = 1_000;
     private double retryMultiplier = 2.0;
     private long retryMaxIntervalMs = 10_000;
+    private int concurrentConsumers = 2;
 
     public String getHost() { return host; }
     public void setHost(String host) { this.host = host; }
@@ -37,4 +38,7 @@ public class RabbitTopicProperties {
 
     public long getRetryMaxIntervalMs() { return retryMaxIntervalMs; }
     public void setRetryMaxIntervalMs(long retryMaxIntervalMs) { this.retryMaxIntervalMs = retryMaxIntervalMs; }
+
+    public int getConcurrentConsumers() { return concurrentConsumers; }
+    public void setConcurrentConsumers(int concurrentConsumers) { this.concurrentConsumers = concurrentConsumers; }
 }
